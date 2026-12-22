@@ -110,10 +110,15 @@
   <footer><div class="wrap foot"><div><b>SINSANG美容外科</b><p>ソウル市江南区島山大路150</p></div><a href="https://sinsangclinic.com/ja/">日本語公式サイト <span aria-hidden="true">↗</span></a></div></footer>
   <aside class="mobile-bar" aria-label="日本語でのご相談"><a class="button" data-line-cta="mobile_bar" href="https://lin.ee/tEKdzmc" target="_blank" rel="noopener">目元・鼻整形をLINEで相談する <span aria-hidden="true">↗</span></a></aside>
   <script>
-    window.dataLayer.push({event: 'landing_page_view'});
+    const tagAssistantSession = new URLSearchParams(location.search).has('gtm_debug');
+    function recordCampaignEvent(payload) {
+      window.dataLayer.push(payload);
+      if (tagAssistantSession) console.info('[SINSANG dataLayer]', payload.event, payload.cta_location || '');
+    }
+    recordCampaignEvent({event: 'landing_page_view'});
     document.addEventListener('click', function (event) {
       const link = event.target.closest('a[data-line-cta]');
-      if (link) window.dataLayer.push({event: 'line_consult_click', cta_location: link.dataset.lineCta});
+      if (link) recordCampaignEvent({event: 'line_consult_click', cta_location: link.dataset.lineCta});
     }, true);
     if (Date.now() >= Date.parse('2027-01-01T00:00:00+09:00')) {
       document.getElementById('offer-note').textContent = 'この特別価格の新規受付は終了しました。';
